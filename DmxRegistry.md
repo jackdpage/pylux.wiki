@@ -24,3 +24,7 @@ Given the Python registry `registry`, this will search the XML document for `uni
 ### `save(registry, universe_id)`
 
 This function takes a Python registry and fills the XML universe with name `universe_id` with the information within it. If the specified universe does not exist in the XML document, it will create a new universe with that name.
+
+### `get_free_channels(registry)`
+
+Returns a list of the free channels in `registry`.
