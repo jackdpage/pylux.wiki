@@ -1,0 +1,9 @@
+## DMX Registries in XML
+OLDoc uses a system of DMX registries to store its DMX information. DMX registries are stored in the OL Plot file as top-level objects in the form `<dmx_registry universe=UNIVERSE_ID />` where `UNIVERSE_ID` is a unique identifier for the particular registry. This allows OLDoc to handle multiple universes from a single plot. The DMX registry in XML has children of the form `<channel address=DMX_ADDRESS />` where `DMX_ADDRESS` is the DMX address of the channel in question (a number between 1 and 512). The channel then has two (and only two) further child elements, `<fixture_uuid />` and `<function />`. The fixture UUID is the plot-specific UUID of the fixture this channel controls and function is as it appears.
+
+## DMX Registries in Python
+DMX registries are managed by OLDoc using the `DmxRegistry` class. This class has a `universe` object to identify which registry is being managed. It also has a `registry` object which contains the channel information itself. The `registry` object is a Python dictionary, where the key is the DMX address and the value is a Python tuple in the form `(FIXTURE_UUID, FUNCTION)`.
+
+## The DmxRegistry class
+### `__init__(self, universe)`
+The initialisation function creates a new Python registry in the `registry` object and fills it with 512 empty channels. It also makes `universe` an object of `self`. It then searches the plot file for an XML registry with the universe id `universe`. If it cannot find the universe in XML, it will create a new XML registry with the specified universe id and append it to the XML tree. If it successfully finds the universe in the XML file, it will populate the Python registry with the contents of the XML file.
